@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSMQ Prep Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">National Science & Maths Quiz</p>
+        <h1>Build a serious NSMQ training arena.</h1>
+        <p class="hero-text">
+          Practice toss-up questions, switch between mathematics and science, and manage team scores like a real contest room.
+        </p>
+        <div class="hero-actions">
+          <button id="new-question" class="button button-primary" type="button">Next Question</button>
+          <button id="jump-scoreboard" class="button button-secondary" type="button">Open Scoreboard</button>
+        </div>
+      </div>
+
+      <section class="hero-panel">
+        <div class="panel-stat">
+          <span class="stat-label">Current round</span>
+          <strong id="current-round">Round One</strong>
+        </div>
+        <div class="panel-stat">
+          <span class="stat-label">Current field</span>
+          <strong id="current-field">Science</strong>
+        </div>
+        <div class="panel-stat">
+          <span class="stat-label">Contest leader</span>
+          <strong id="leading-team">Achimota School</strong>
+        </div>
+      </section>
+    </header>
+
+    <main class="main-grid">
+      <section class="card overview-card" id="scoreboard">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Scoreboard</p>
+            <h2>Live contest standings</h2>
+          </div>
+          <span class="pill" id="answered-pill">0 questions answered</span>
+        </div>
+
+        <div id="team-grid" class="team-grid"></div>
+      </section>
+
+      <section class="card rounds-card">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Rounds</p>
+            <h2>Competition setup</h2>
+          </div>
+        </div>
+
+        <div class="round-controls">
+          <label>
+            Round
+            <select id="round-select"></select>
+          </label>
+          <label>
+            Field
+            <select id="field-select">
+              <option value="Science">Science</option>
+              <option value="Biology">Biology</option>
+              <option value="Mathematics">Mathematics</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="round-notes">
+          <div class="note-box">
+            <span class="note-label">Contest pace</span>
+            <strong>Fast recall + disciplined calculation</strong>
+          </div>
+          <div class="note-box">
+            <span class="note-label">Coach focus</span>
+            <strong id="coach-focus">Sharpen fundamentals for toss-up speed.</strong>
+          </div>
+          <div class="note-box">
+            <span class="note-label">Biology source notes</span>
+            <strong id="biology-source">Photosynthesis, Parts of the Cell, Respiration in Plants, Mendel's Law of Inheritance</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card practice-card">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Question Board</p>
+            <h2>NSMQ practice prompt</h2>
+          </div>
+        </div>
+
+        <div class="quiz-topline">
+          <span id="question-field" class="pill">Science</span>
+          <span id="question-topic" class="quiz-topic">Chemistry</span>
+        </div>
+
+        <p id="question-text" class="quiz-question"></p>
+        <div id="question-options" class="quiz-options"></div>
+        <p id="question-feedback" class="quiz-feedback"></p>
+      </section>
+
+      <section class="card control-card">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Score Control</p>
+            <h2>Award points</h2>
+          </div>
+        </div>
+
+        <form id="score-form" class="score-form">
+          <label>
+            Team
+            <select id="team-select"></select>
+          </label>
+          <label>
+            Points
+            <select id="points-select">
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+              <option value="3">+3</option>
+              <option value="-1">-1</option>
+            </select>
+          </label>
+          <button class="button button-primary" type="submit">Apply Score</button>
+        </form>
+
+        <button id="reset-scores" class="button button-secondary full-width" type="button">Reset Contest</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
